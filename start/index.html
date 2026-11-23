@@ -57,7 +57,7 @@
         <pre tabindex="0" aria-label="Open benchmark CSV"><code>python pilot.py view "/path/to/benchmark.csv" --open</code></pre>
       </div></article>
       <article id="record"><div class="ordinal" aria-hidden="true">03</div><div class="guide-body">
-        <h3>Record your own kernel</h3>
+        <h3>Record a new index_select run</h3>
         <p>To capture <code>index_select</code>, use the Linux environment where the upstream Triton-RISCV CPU benchmark already runs. Save an uninstrumented baseline before collecting the trace.</p>
         <details><summary>Capture and view commands</summary>
           <p>Replace both paths. Use new output paths for each run.</p>
@@ -73,6 +73,19 @@ python "$KIT/pilot.py" capture --repo "$REPO" \
 python "$KIT/pilot.py" view "$PWD/capture" \
   --baseline-csv "$PWD/baseline.csv" --open</code></pre>
           <p class="note">For a remote machine, copy the entire capture folder and baseline CSV to your viewing machine. The recorded intervals cover host calls; they do not measure time on a physical RISC-V chip.</p>
+        </details>
+      </div></article>
+      <article id="first-trial"><div class="ordinal" aria-hidden="true">04</div><div class="guide-body">
+        <h3>Try it with your team</h3>
+        <p>Which part of a slow call would you investigate next? Try answering that question on your own input.</p>
+        <details><summary>First trial: steps and reply template</summary>
+          <p>The <a href="#run-sample">bundled sample</a> shows how to read a recording. With <a href="#own-csv">your own CSV</a>, you can identify a slow input. To find where the host spent time, <a href="#record">record index_select</a> in your existing benchmark environment and open that new capture yourself.</p>
+          <p>Select one input under <strong>Benchmark cases</strong>. Under <strong>Recorded intervals</strong>, set <strong>Provider</strong> to <code>triton-riscv</code> and <strong>Phase</strong> to <code>measure</code>. Compare <strong>Output allocation</strong> and <strong>Kernel launcher (host call)</strong>. The whole call already includes both.</p>
+          <p>Copy these lines into your reply to the person running the trial. If you got stuck, give the last step you reached and the error instead. No upload is needed.</p>
+          <pre tabindex="0" aria-label="First trial reply template"><code>Used: sample / my CSV / my new capture
+Case, input and machine:
+Finding (time and unit) or step where I got stuck:
+What I would check next:</code></pre>
         </details>
       </div></article>
     </div>
