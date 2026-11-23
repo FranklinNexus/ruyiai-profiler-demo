@@ -1,0 +1,5621 @@
+{
+  "traceEvents": [
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9719931035.882,
+      "dur": 167.086,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9719931221.151,
+      "dur": 141380.298,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9719931230.158,
+      "dur": 27.724,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9719931270.36,
+      "dur": 141317.314,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359905.008,
+      "dur": 25.167,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359937.79,
+      "dur": 3.216,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359943.806,
+      "dur": 2.581,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359950.826,
+      "dur": 2.535,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359955.234,
+      "dur": 2.457,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359963.637,
+      "dur": 2.612,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359977.252,
+      "dur": 3.27,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359985.005,
+      "dur": 3.123,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359991.62,
+      "dur": 2.661,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720359996.924,
+      "dur": 2.587,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360012.367,
+      "dur": 4.394,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360019.421,
+      "dur": 2.572,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360024.544,
+      "dur": 2.61,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360031.299,
+      "dur": 2.58,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360036.585,
+      "dur": 2.591,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360041.635,
+      "dur": 2.651,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360046.625,
+      "dur": 2.557,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360051.47,
+      "dur": 2.522,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360056.32,
+      "dur": 2.522,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360061.235,
+      "dur": 2.523,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360066.136,
+      "dur": 2.526,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360071.172,
+      "dur": 2.553,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360076.476,
+      "dur": 2.556,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360082.774,
+      "dur": 2.728,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720360087.975,
+      "dur": 2.558,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365008.436,
+      "dur": 150.91,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365022.879,
+      "dur": 22.603,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365058.086,
+      "dur": 98.011,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365164.238,
+      "dur": 35.368,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365167.848,
+      "dur": 4.676,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365176.583,
+      "dur": 21.236,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365201.511,
+      "dur": 40.701,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365206.382,
+      "dur": 5.266,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365215.533,
+      "dur": 24.873,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365244.851,
+      "dur": 25.85,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365247.517,
+      "dur": 3.145,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365253.806,
+      "dur": 15.778,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365272.372,
+      "dur": 19.414,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365273.998,
+      "dur": 1.468,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365277.647,
+      "dur": 13.135,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365296.351,
+      "dur": 20.213,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365297.963,
+      "dur": 1.38,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365301.677,
+      "dur": 13.862,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365324.382,
+      "dur": 94.897,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365326.096,
+      "dur": 2.818,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365331.356,
+      "dur": 85.768,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365425.731,
+      "dur": 81.792,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365427.806,
+      "dur": 14.091,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365445.977,
+      "dur": 59.84,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365513.341,
+      "dur": 27.629,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365515.455,
+      "dur": 2.849,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365521.747,
+      "dur": 17.974,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365544.983,
+      "dur": 22.607,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365546.568,
+      "dur": 1.734,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365550.653,
+      "dur": 15.644,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365571.72,
+      "dur": 22.917,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365573.65,
+      "dur": 1.513,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365577.729,
+      "dur": 15.805,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365598.195,
+      "dur": 19.225,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365599.696,
+      "dur": 1.361,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365603.219,
+      "dur": 13.137,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365621.07,
+      "dur": 20.33,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365622.355,
+      "dur": 1.328,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365625.892,
+      "dur": 14.512,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365644.813,
+      "dur": 18.087,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365646.097,
+      "dur": 1.258,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365649.435,
+      "dur": 12.519,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365666.035,
+      "dur": 18.193,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365667.26,
+      "dur": 1.332,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365670.82,
+      "dur": 12.448,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365687.066,
+      "dur": 19.625,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365688.417,
+      "dur": 1.232,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365692.014,
+      "dur": 13.55,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365709.869,
+      "dur": 18.132,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365711.214,
+      "dur": 1.309,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365714.88,
+      "dur": 12.211,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365730.893,
+      "dur": 19.728,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365732.101,
+      "dur": 1.146,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365735.493,
+      "dur": 14.144,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365753.379,
+      "dur": 17.221,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365754.52,
+      "dur": 1.297,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365757.908,
+      "dur": 11.799,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365773.759,
+      "dur": 19.799,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365775.0,
+      "dur": 1.206,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365778.503,
+      "dur": 13.879,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365796.78,
+      "dur": 17.261,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365798.082,
+      "dur": 1.203,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365801.407,
+      "dur": 11.717,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365816.867,
+      "dur": 18.509,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365818.03,
+      "dur": 1.18,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365821.642,
+      "dur": 12.796,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365838.634,
+      "dur": 19.254,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365839.871,
+      "dur": 1.383,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365843.487,
+      "dur": 13.274,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365861.152,
+      "dur": 17.033,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365862.309,
+      "dur": 1.234,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365865.636,
+      "dur": 11.621,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365881.095,
+      "dur": 16.926,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365882.31,
+      "dur": 1.174,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720365885.638,
+      "dur": 11.545,
+      "args": {
+        "case": "bench_index_select(rows=256, cols=128, picks=128)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720379019.534,
+      "dur": 202.691,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720379237.494,
+      "dur": 1043.574,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720379246.146,
+      "dur": 13.117,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720379269.456,
+      "dur": 1006.801,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381168.306,
+      "dur": 19.309,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381192.366,
+      "dur": 6.223,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381200.59,
+      "dur": 5.549,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381207.621,
+      "dur": 5.563,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381214.557,
+      "dur": 5.447,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381227.099,
+      "dur": 5.761,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381240.535,
+      "dur": 6.995,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381253.833,
+      "dur": 12.182,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381271.156,
+      "dur": 5.966,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381279.519,
+      "dur": 5.744,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381287.863,
+      "dur": 5.437,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381295.574,
+      "dur": 5.415,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381303.271,
+      "dur": 5.476,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381311.209,
+      "dur": 5.44,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381319.309,
+      "dur": 5.449,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381329.369,
+      "dur": 5.681,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381337.934,
+      "dur": 5.701,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381346.251,
+      "dur": 5.532,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381354.103,
+      "dur": 5.445,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381362.159,
+      "dur": 5.562,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381369.966,
+      "dur": 5.469,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381378.166,
+      "dur": 10.263,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381394.285,
+      "dur": 7.534,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381404.056,
+      "dur": 5.712,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381411.958,
+      "dur": 5.529,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381646.065,
+      "dur": 79.065,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381651.981,
+      "dur": 7.81,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381667.369,
+      "dur": 55.268,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381727.874,
+      "dur": 40.596,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381730.265,
+      "dur": 2.839,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381736.329,
+      "dur": 30.714,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381770.075,
+      "dur": 40.973,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381771.561,
+      "dur": 1.479,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381775.515,
+      "dur": 33.876,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381813.545,
+      "dur": 34.135,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381815.742,
+      "dur": 3.112,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381821.455,
+      "dur": 25.285,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381849.1,
+      "dur": 29.791,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381850.236,
+      "dur": 1.16,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381854.899,
+      "dur": 23.121,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381882.156,
+      "dur": 34.309,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381883.47,
+      "dur": 1.252,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381887.273,
+      "dur": 27.674,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381923.25,
+      "dur": 37.614,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381925.466,
+      "dur": 3.311,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381933.097,
+      "dur": 26.662,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381964.853,
+      "dur": 195.55,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381966.064,
+      "dur": 5.313,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720381973.956,
+      "dur": 184.618,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382166.758,
+      "dur": 40.456,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382169.043,
+      "dur": 3.418,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382175.401,
+      "dur": 30.799,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382210.968,
+      "dur": 45.584,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382212.534,
+      "dur": 1.725,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382216.72,
+      "dur": 38.22,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382262.17,
+      "dur": 36.45,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382264.06,
+      "dur": 2.81,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382270.026,
+      "dur": 27.349,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382302.615,
+      "dur": 33.152,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382304.082,
+      "dur": 1.804,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382308.605,
+      "dur": 26.087,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382339.254,
+      "dur": 32.322,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382340.565,
+      "dur": 1.445,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382344.223,
+      "dur": 26.381,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382374.876,
+      "dur": 31.12,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382376.147,
+      "dur": 1.439,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382380.185,
+      "dur": 24.621,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382409.35,
+      "dur": 33.726,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382410.733,
+      "dur": 2.7,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382415.87,
+      "dur": 24.672,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382446.766,
+      "dur": 32.064,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382447.93,
+      "dur": 1.338,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382451.704,
+      "dur": 26.131,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382482.347,
+      "dur": 36.655,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382483.4,
+      "dur": 1.3,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382487.007,
+      "dur": 30.263,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382525.519,
+      "dur": 41.289,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382527.633,
+      "dur": 3.629,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382534.157,
+      "dur": 31.622,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382570.091,
+      "dur": 44.216,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382571.331,
+      "dur": 1.373,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382575.025,
+      "dur": 37.615,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382619.93,
+      "dur": 39.969,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382621.952,
+      "dur": 2.673,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382629.207,
+      "dur": 29.56,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382663.358,
+      "dur": 32.389,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382664.945,
+      "dur": 1.683,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382669.114,
+      "dur": 25.568,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382699.027,
+      "dur": 30.154,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382700.227,
+      "dur": 1.425,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382703.912,
+      "dur": 24.303,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382732.209,
+      "dur": 47.554,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382733.381,
+      "dur": 1.299,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382736.875,
+      "dur": 41.211,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382785.427,
+      "dur": 44.437,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382787.531,
+      "dur": 2.905,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382793.64,
+      "dur": 25.34,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382835.659,
+      "dur": 38.699,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382837.707,
+      "dur": 2.798,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720382843.676,
+      "dur": 29.471,
+      "args": {
+        "case": "bench_index_select(rows=512, cols=256, picks=256)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720396960.571,
+      "dur": 107.413,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720397081.86,
+      "dur": 1350.367,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720397089.164,
+      "dur": 39.443,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720397146.434,
+      "dur": 1280.95,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "correctness",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720401917.863,
+      "dur": 238.958,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402163.366,
+      "dur": 52.157,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402219.164,
+      "dur": 36.431,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402257.645,
+      "dur": 35.003,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402294.528,
+      "dur": 35.089,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402339.559,
+      "dur": 36.276,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402384.776,
+      "dur": 468.723,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720402865.208,
+      "dur": 555.66,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403431.109,
+      "dur": 50.995,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403487.592,
+      "dur": 49.918,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403541.936,
+      "dur": 61.233,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403612.1,
+      "dur": 48.198,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403664.786,
+      "dur": 42.609,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403711.131,
+      "dur": 42.051,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403757.211,
+      "dur": 54.69,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403835.022,
+      "dur": 47.531,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403888.446,
+      "dur": 44.893,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403940.87,
+      "dur": 42.385,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720403986.664,
+      "dur": 56.214,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404049.216,
+      "dur": 46.852,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404100.126,
+      "dur": 44.57,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404149.287,
+      "dur": 41.72,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404194.77,
+      "dur": 41.503,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404240.017,
+      "dur": 41.671,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "torch",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404305.61,
+      "dur": 46.933,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "torch",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404645.153,
+      "dur": 135.061,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404651.441,
+      "dur": 10.64,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404670.324,
+      "dur": 106.83,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404784.515,
+      "dur": 217.626,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404788.403,
+      "dur": 4.043,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720404894.27,
+      "dur": 104.604,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405007.756,
+      "dur": 147.205,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405024.434,
+      "dur": 6.275,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405035.216,
+      "dur": 117.506,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405158.88,
+      "dur": 98.229,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405161.94,
+      "dur": 3.722,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405168.974,
+      "dur": 85.951,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405259.791,
+      "dur": 93.313,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405264.152,
+      "dur": 2.694,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405269.752,
+      "dur": 81.837,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "warmup",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405358.075,
+      "dur": 85.926,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405360.249,
+      "dur": 2.078,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405364.898,
+      "dur": 77.665,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 1,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405451.752,
+      "dur": 411.157,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405453.587,
+      "dur": 7.919,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405466.324,
+      "dur": 393.493,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 2,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405874.081,
+      "dur": 485.635,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405877.818,
+      "dur": 9.256,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720405891.504,
+      "dur": 465.432,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 3,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406370.582,
+      "dur": 105.608,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406373.774,
+      "dur": 5.652,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406383.304,
+      "dur": 91.085,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 4,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406482.612,
+      "dur": 114.732,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406485.126,
+      "dur": 2.802,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406491.102,
+      "dur": 103.67,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 5,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406606.941,
+      "dur": 117.915,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406610.047,
+      "dur": 5.209,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406618.817,
+      "dur": 102.501,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 6,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406734.201,
+      "dur": 197.272,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406737.024,
+      "dur": 5.193,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406759.295,
+      "dur": 164.652,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 7,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406950.404,
+      "dur": 179.38,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406956.283,
+      "dur": 9.813,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720406972.079,
+      "dur": 154.417,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 8,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407140.317,
+      "dur": 132.546,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407143.845,
+      "dur": 6.246,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407154.093,
+      "dur": 116.891,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 9,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407279.551,
+      "dur": 131.187,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407282.318,
+      "dur": 2.954,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407288.191,
+      "dur": 119.857,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 10,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407421.084,
+      "dur": 132.948,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407423.863,
+      "dur": 5.328,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407432.623,
+      "dur": 119.858,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 11,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407559.452,
+      "dur": 124.131,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407561.712,
+      "dur": 2.752,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407567.392,
+      "dur": 114.525,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 12,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407689.025,
+      "dur": 120.203,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407690.494,
+      "dur": 2.613,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407695.888,
+      "dur": 111.812,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 13,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407814.109,
+      "dur": 134.017,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407815.796,
+      "dur": 2.357,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407820.819,
+      "dur": 125.063,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 14,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407957.507,
+      "dur": 146.421,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407960.011,
+      "dur": 5.6,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720407971.895,
+      "dur": 129.436,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 15,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408114.436,
+      "dur": 145.503,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408117.281,
+      "dur": 5.286,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408128.597,
+      "dur": 128.479,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 16,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408269.01,
+      "dur": 138.767,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408272.162,
+      "dur": 5.109,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408281.137,
+      "dur": 122.45,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 17,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408420.22,
+      "dur": 135.366,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408423.639,
+      "dur": 5.886,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408433.301,
+      "dur": 120.428,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 18,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408562.136,
+      "dur": 184.465,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408564.281,
+      "dur": 2.742,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408569.674,
+      "dur": 173.113,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 19,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    },
+    {
+      "name": "triton-riscv",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408760.955,
+      "dur": 119.141,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "provider_call",
+        "outcome": "returned"
+      }
+    },
+    {
+      "name": "Allocate output (torch.empty)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408765.247,
+      "dur": 8.062,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "output_allocation",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 36
+      }
+    },
+    {
+      "name": "Call index_select_row_kernel (host)",
+      "cat": "triton-riscv.host",
+      "ph": "X",
+      "pid": 1846,
+      "tid": 1846,
+      "ts": 9720408777.916,
+      "dur": 100.495,
+      "args": {
+        "case": "bench_index_select(rows=1024, cols=512, picks=512)",
+        "provider": "triton-riscv",
+        "phase": "measure",
+        "iteration": 20,
+        "scope": "kernel_call",
+        "outcome": "returned",
+        "source_file": "test_performance_index_select.py",
+        "source_line": 37
+      }
+    }
+  ],
+  "displayTimeUnit": "ns"
+}
