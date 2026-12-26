@@ -1,0 +1,33 @@
+--- stock.S
++++ consecutive.S
+@@ -23,19 +23,19 @@
+     addi t2,a1,128
+     addi t4,t3,128
+     vle16.v v2,(a0)
+-    vle16.v v4,(t1)
++    vle16.v v3,(t1)
+     vle16.v v8,(a1)
+-    vle16.v v10,(t2)
+-    vle16.v v12,(t3)
+-    vle16.v v14,(t4)
++    vle16.v v9,(t2)
++    vle16.v v10,(t3)
++    vle16.v v11,(t4)
+     smt.vfwmadot v16,v2,v8
+-    smt.vfwmadot v24,v4,v8
+-    smt.vfwmadot v18,v2,v10
+-    smt.vfwmadot v26,v4,v10
+-    smt.vfwmadot v20,v2,v12
+-    smt.vfwmadot v28,v4,v12
+-    smt.vfwmadot v22,v2,v14
+-    smt.vfwmadot v30,v4,v14
++    smt.vfwmadot v24,v3,v8
++    smt.vfwmadot v18,v2,v9
++    smt.vfwmadot v26,v3,v9
++    smt.vfwmadot v20,v2,v10
++    smt.vfwmadot v28,v3,v10
++    smt.vfwmadot v22,v2,v11
++    smt.vfwmadot v30,v3,v11
+     addi a0,a0,256
+     addi a1,a1,512
+     addi t3,t3,512

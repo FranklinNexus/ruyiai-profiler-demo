@@ -1,0 +1,1026 @@
+{
+  "seed": 120321,
+  "mnk": [
+    512,
+    256,
+    2048
+  ],
+  "dtype": "fp16",
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "checked_each": 131072,
+  "warmups_per_arm": 4,
+  "libraries": {
+    "stock": "94d8b8a1c707301b89f8b2ba405aeffbd908f87f1f53c4af9b352bc5aa4bcf4a",
+    "consecutive": "dd9cecbdcbc767e52488989b017cc4ae0b107a2c3463ff3ff77d8f04b795b143",
+    "grouped": "9256298fd3806fe9aa702e978f7f51267dbed7ec30bca42be246bcc28acc74b7"
+  },
+  "timed": [
+    [
+      {
+        "arm": "grouped",
+        "start": 1,
+        "end": 1565668
+      },
+      {
+        "arm": "consecutive",
+        "start": 4701626,
+        "end": 6273835
+      },
+      {
+        "arm": "stock",
+        "start": 9423876,
+        "end": 11042793
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 14195793,
+        "end": 15749793
+      },
+      {
+        "arm": "stock",
+        "start": 18895085,
+        "end": 20472418
+      },
+      {
+        "arm": "consecutive",
+        "start": 23614585,
+        "end": 25170085
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 28334626,
+        "end": 29908085
+      },
+      {
+        "arm": "stock",
+        "start": 33034751,
+        "end": 34639168
+      },
+      {
+        "arm": "grouped",
+        "start": 37788335,
+        "end": 39337751
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 42497043,
+        "end": 44095835
+      },
+      {
+        "arm": "consecutive",
+        "start": 47246793,
+        "end": 48777168
+      },
+      {
+        "arm": "grouped",
+        "start": 51923710,
+        "end": 53488793
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 56626418,
+        "end": 58202293
+      },
+      {
+        "arm": "grouped",
+        "start": 61346543,
+        "end": 62876501
+      },
+      {
+        "arm": "stock",
+        "start": 66020168,
+        "end": 67616335
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 70766543,
+        "end": 72373626
+      },
+      {
+        "arm": "grouped",
+        "start": 75512335,
+        "end": 77045751
+      },
+      {
+        "arm": "consecutive",
+        "start": 80183960,
+        "end": 81732251
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 84902543,
+        "end": 86518710
+      },
+      {
+        "arm": "grouped",
+        "start": 89677918,
+        "end": 91234001
+      },
+      {
+        "arm": "consecutive",
+        "start": 94398210,
+        "end": 95927835
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 99083668,
+        "end": 100613751
+      },
+      {
+        "arm": "stock",
+        "start": 103752168,
+        "end": 105350668
+      },
+      {
+        "arm": "grouped",
+        "start": 108482001,
+        "end": 110086460
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 113223293,
+        "end": 114822085
+      },
+      {
+        "arm": "consecutive",
+        "start": 118053376,
+        "end": 134009835
+      },
+      {
+        "arm": "grouped",
+        "start": 137150793,
+        "end": 139123585
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 142283918,
+        "end": 143829210
+      },
+      {
+        "arm": "stock",
+        "start": 146968293,
+        "end": 148596543
+      },
+      {
+        "arm": "consecutive",
+        "start": 151751085,
+        "end": 153316626
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 156453835,
+        "end": 158013085
+      },
+      {
+        "arm": "grouped",
+        "start": 161140710,
+        "end": 162856793
+      },
+      {
+        "arm": "stock",
+        "start": 166032126,
+        "end": 167615460
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 170770085,
+        "end": 172328251
+      },
+      {
+        "arm": "consecutive",
+        "start": 175485293,
+        "end": 177005501
+      },
+      {
+        "arm": "stock",
+        "start": 180149960,
+        "end": 181775668
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 184940501,
+        "end": 186560710
+      },
+      {
+        "arm": "grouped",
+        "start": 189697501,
+        "end": 191221210
+      },
+      {
+        "arm": "consecutive",
+        "start": 194364585,
+        "end": 195882376
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 199050251,
+        "end": 200607543
+      },
+      {
+        "arm": "grouped",
+        "start": 203744543,
+        "end": 205299668
+      },
+      {
+        "arm": "stock",
+        "start": 208427585,
+        "end": 210035376
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 213171126,
+        "end": 214711085
+      },
+      {
+        "arm": "consecutive",
+        "start": 217861501,
+        "end": 219377876
+      },
+      {
+        "arm": "stock",
+        "start": 222528710,
+        "end": 224122835
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 227276835,
+        "end": 228882501
+      },
+      {
+        "arm": "consecutive",
+        "start": 232021501,
+        "end": 233562501
+      },
+      {
+        "arm": "grouped",
+        "start": 236693251,
+        "end": 238252043
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 241399710,
+        "end": 242947001
+      },
+      {
+        "arm": "stock",
+        "start": 246111126,
+        "end": 247693001
+      },
+      {
+        "arm": "consecutive",
+        "start": 250837710,
+        "end": 252358335
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 255513918,
+        "end": 257064543
+      },
+      {
+        "arm": "stock",
+        "start": 260204460,
+        "end": 261799210
+      },
+      {
+        "arm": "grouped",
+        "start": 264928960,
+        "end": 266518835
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 269696835,
+        "end": 271280168
+      },
+      {
+        "arm": "consecutive",
+        "start": 274427793,
+        "end": 275967876
+      },
+      {
+        "arm": "grouped",
+        "start": 279158335,
+        "end": 280690001
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 283841085,
+        "end": 285408543
+      },
+      {
+        "arm": "consecutive",
+        "start": 288534418,
+        "end": 290074918
+      },
+      {
+        "arm": "stock",
+        "start": 293201085,
+        "end": 294810501
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 297960335,
+        "end": 299575251
+      },
+      {
+        "arm": "grouped",
+        "start": 302713251,
+        "end": 304245668
+      },
+      {
+        "arm": "consecutive",
+        "start": 307397751,
+        "end": 308934335
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 312162501,
+        "end": 313727710
+      },
+      {
+        "arm": "stock",
+        "start": 316858876,
+        "end": 318498585
+      },
+      {
+        "arm": "consecutive",
+        "start": 321643543,
+        "end": 323156001
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 326308168,
+        "end": 327852710
+      },
+      {
+        "arm": "grouped",
+        "start": 330989710,
+        "end": 332513960
+      },
+      {
+        "arm": "stock",
+        "start": 335654751,
+        "end": 337272585
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 340407001,
+        "end": 341950876
+      },
+      {
+        "arm": "stock",
+        "start": 345083918,
+        "end": 346690085
+      },
+      {
+        "arm": "grouped",
+        "start": 349860126,
+        "end": 351400918
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 354576960,
+        "end": 356170210
+      },
+      {
+        "arm": "consecutive",
+        "start": 359340001,
+        "end": 360882543
+      },
+      {
+        "arm": "grouped",
+        "start": 364025710,
+        "end": 365590501
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 368725835,
+        "end": 370472210
+      },
+      {
+        "arm": "consecutive",
+        "start": 373632751,
+        "end": 375136585
+      },
+      {
+        "arm": "stock",
+        "start": 378282793,
+        "end": 379874710
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 383051126,
+        "end": 384584418
+      },
+      {
+        "arm": "stock",
+        "start": 387728293,
+        "end": 389335418
+      },
+      {
+        "arm": "grouped",
+        "start": 392483168,
+        "end": 394208251
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 397370376,
+        "end": 398917418
+      },
+      {
+        "arm": "stock",
+        "start": 402053543,
+        "end": 403631168
+      },
+      {
+        "arm": "consecutive",
+        "start": 406800585,
+        "end": 408323460
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 411475043,
+        "end": 413067251
+      },
+      {
+        "arm": "grouped",
+        "start": 416209126,
+        "end": 417763418
+      },
+      {
+        "arm": "consecutive",
+        "start": 420893918,
+        "end": 422438418
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 425585460,
+        "end": 427113126
+      },
+      {
+        "arm": "grouped",
+        "start": 430252126,
+        "end": 431793793
+      },
+      {
+        "arm": "stock",
+        "start": 434943251,
+        "end": 436540335
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 439726043,
+        "end": 441306168
+      },
+      {
+        "arm": "consecutive",
+        "start": 444436543,
+        "end": 445985085
+      },
+      {
+        "arm": "stock",
+        "start": 449117626,
+        "end": 450871376
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 454019585,
+        "end": 455631585
+      },
+      {
+        "arm": "consecutive",
+        "start": 458786793,
+        "end": 460324751
+      },
+      {
+        "arm": "grouped",
+        "start": 463473043,
+        "end": 465026418
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 468175835,
+        "end": 469710335
+      },
+      {
+        "arm": "grouped",
+        "start": 472840751,
+        "end": 474399043
+      },
+      {
+        "arm": "stock",
+        "start": 477538960,
+        "end": 479232418
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 482393001,
+        "end": 483916335
+      },
+      {
+        "arm": "stock",
+        "start": 487060043,
+        "end": 488655543
+      },
+      {
+        "arm": "grouped",
+        "start": 491804918,
+        "end": 493369168
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 496504001,
+        "end": 498257293
+      },
+      {
+        "arm": "stock",
+        "start": 501392876,
+        "end": 502972043
+      },
+      {
+        "arm": "consecutive",
+        "start": 506111668,
+        "end": 507645418
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 510803168,
+        "end": 512410168
+      },
+      {
+        "arm": "grouped",
+        "start": 515553418,
+        "end": 517086376
+      },
+      {
+        "arm": "consecutive",
+        "start": 520229418,
+        "end": 521798168
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 524959710,
+        "end": 526515835
+      },
+      {
+        "arm": "grouped",
+        "start": 529655376,
+        "end": 531186793
+      },
+      {
+        "arm": "stock",
+        "start": 534329918,
+        "end": 535992960
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 539146501,
+        "end": 540681751
+      },
+      {
+        "arm": "consecutive",
+        "start": 543854793,
+        "end": 545394835
+      },
+      {
+        "arm": "stock",
+        "start": 548526835,
+        "end": 550138418
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 553287210,
+        "end": 554812418
+      },
+      {
+        "arm": "stock",
+        "start": 557956168,
+        "end": 559555710
+      },
+      {
+        "arm": "grouped",
+        "start": 562704460,
+        "end": 564240960
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 567389918,
+        "end": 568980376
+      },
+      {
+        "arm": "consecutive",
+        "start": 572130501,
+        "end": 573722876
+      },
+      {
+        "arm": "grouped",
+        "start": 576858251,
+        "end": 578432460
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 581579585,
+        "end": 583171626
+      },
+      {
+        "arm": "grouped",
+        "start": 586325876,
+        "end": 587887626
+      },
+      {
+        "arm": "consecutive",
+        "start": 591030376,
+        "end": 592557043
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 595713085,
+        "end": 597247251
+      },
+      {
+        "arm": "stock",
+        "start": 600392376,
+        "end": 602027585
+      },
+      {
+        "arm": "consecutive",
+        "start": 605157918,
+        "end": 606681751
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 609854543,
+        "end": 611371585
+      },
+      {
+        "arm": "consecutive",
+        "start": 614545751,
+        "end": 616101793
+      },
+      {
+        "arm": "stock",
+        "start": 619248543,
+        "end": 620839085
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 624024335,
+        "end": 625613585
+      },
+      {
+        "arm": "grouped",
+        "start": 628740710,
+        "end": 630299710
+      },
+      {
+        "arm": "consecutive",
+        "start": 633442710,
+        "end": 634964918
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 638118668,
+        "end": 639668543
+      },
+      {
+        "arm": "grouped",
+        "start": 642805585,
+        "end": 644329710
+      },
+      {
+        "arm": "stock",
+        "start": 647469460,
+        "end": 649054418
+      }
+    ],
+    [
+      {
+        "arm": "stock",
+        "start": 652201835,
+        "end": 653798335
+      },
+      {
+        "arm": "consecutive",
+        "start": 656923127,
+        "end": 658462960
+      },
+      {
+        "arm": "grouped",
+        "start": 661605502,
+        "end": 663146460
+      }
+    ],
+    [
+      {
+        "arm": "consecutive",
+        "start": 666292710,
+        "end": 667838502
+      },
+      {
+        "arm": "stock",
+        "start": 670988877,
+        "end": 672569043
+      },
+      {
+        "arm": "grouped",
+        "start": 675714793,
+        "end": 677264627
+      }
+    ],
+    [
+      {
+        "arm": "grouped",
+        "start": 680408585,
+        "end": 682058085
+      },
+      {
+        "arm": "stock",
+        "start": 685201002,
+        "end": 686833335
+      },
+      {
+        "arm": "consecutive",
+        "start": 689983127,
+        "end": 691514002
+      }
+    ]
+  ],
+  "diagnostic": [
+    {
+      "arm": "stock",
+      "start": 694804835,
+      "end": 696416210,
+      "workers": [
+        {
+          "cpu0": 8,
+          "cpu1": 8,
+          "vlen": 128,
+          "start": 694885543,
+          "end": 696392460
+        },
+        {
+          "cpu0": 9,
+          "cpu1": 9,
+          "vlen": 128,
+          "start": 694881043,
+          "end": 696392168
+        },
+        {
+          "cpu0": 10,
+          "cpu1": 10,
+          "vlen": 128,
+          "start": 694881127,
+          "end": 696392460
+        },
+        {
+          "cpu0": 11,
+          "cpu1": 11,
+          "vlen": 128,
+          "start": 694881085,
+          "end": 696392960
+        },
+        {
+          "cpu0": 12,
+          "cpu1": 12,
+          "vlen": 128,
+          "start": 694881627,
+          "end": 696392085
+        },
+        {
+          "cpu0": 13,
+          "cpu1": 13,
+          "vlen": 128,
+          "start": 694881627,
+          "end": 696392210
+        },
+        {
+          "cpu0": 14,
+          "cpu1": 14,
+          "vlen": 128,
+          "start": 694885210,
+          "end": 696392043
+        },
+        {
+          "cpu0": 15,
+          "cpu1": 15,
+          "vlen": 128,
+          "start": 694890085,
+          "end": 696392627
+        }
+      ]
+    },
+    {
+      "arm": "consecutive",
+      "start": 699644543,
+      "end": 701198210,
+      "workers": [
+        {
+          "cpu0": 8,
+          "cpu1": 8,
+          "vlen": 128,
+          "start": 699720418,
+          "end": 701173502
+        },
+        {
+          "cpu0": 9,
+          "cpu1": 9,
+          "vlen": 128,
+          "start": 699720377,
+          "end": 701173543
+        },
+        {
+          "cpu0": 10,
+          "cpu1": 10,
+          "vlen": 128,
+          "start": 699720377,
+          "end": 701173502
+        },
+        {
+          "cpu0": 11,
+          "cpu1": 11,
+          "vlen": 128,
+          "start": 699728377,
+          "end": 701173460
+        },
+        {
+          "cpu0": 12,
+          "cpu1": 12,
+          "vlen": 128,
+          "start": 699731168,
+          "end": 701176252
+        },
+        {
+          "cpu0": 13,
+          "cpu1": 13,
+          "vlen": 128,
+          "start": 699722377,
+          "end": 701175543
+        },
+        {
+          "cpu0": 14,
+          "cpu1": 14,
+          "vlen": 128,
+          "start": 699722335,
+          "end": 701175585
+        },
+        {
+          "cpu0": 15,
+          "cpu1": 15,
+          "vlen": 128,
+          "start": 699725668,
+          "end": 701175585
+        }
+      ]
+    },
+    {
+      "arm": "grouped",
+      "start": 704394085,
+      "end": 706126085,
+      "workers": [
+        {
+          "cpu0": 8,
+          "cpu1": 8,
+          "vlen": 128,
+          "start": 704468668,
+          "end": 706095835
+        },
+        {
+          "cpu0": 9,
+          "cpu1": 9,
+          "vlen": 128,
+          "start": 704468627,
+          "end": 706095793
+        },
+        {
+          "cpu0": 10,
+          "cpu1": 10,
+          "vlen": 128,
+          "start": 704468710,
+          "end": 706095793
+        },
+        {
+          "cpu0": 11,
+          "cpu1": 11,
+          "vlen": 128,
+          "start": 704468627,
+          "end": 706097168
+        },
+        {
+          "cpu0": 12,
+          "cpu1": 12,
+          "vlen": 128,
+          "start": 704475710,
+          "end": 705902127
+        },
+        {
+          "cpu0": 13,
+          "cpu1": 13,
+          "vlen": 128,
+          "start": 704472127,
+          "end": 705902418
+        },
+        {
+          "cpu0": 14,
+          "cpu1": 14,
+          "vlen": 128,
+          "start": 704472127,
+          "end": 705901960
+        },
+        {
+          "cpu0": 15,
+          "cpu1": 15,
+          "vlen": 128,
+          "start": 704472293,
+          "end": 705901835
+        }
+      ]
+    }
+  ]
+}

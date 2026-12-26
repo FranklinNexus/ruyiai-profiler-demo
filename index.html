@@ -1,95 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>RuyiAI Profiler | Get started</title>
-  <link rel="stylesheet" href="/ruyiai-profiler-demo/assets/start.css">
-  <script defer src="/ruyiai-profiler-demo/assets/start.js"></script>
+  <meta name="theme-color" content="#f5f7fb">
+  <title>K3 矩乘分析 · RuyiAI Profiler</title>
+  <meta name="description" content="复查 K3 上两组矩乘实测，比较 48 轮完整调用、8 个工作线程和对应的源码改动。">
+  <link rel="icon" type="image/svg+xml" href="./k3/mark.svg">
+  <link rel="stylesheet" href="./k3/view.css">
+  <script type="module" src="./k3/view.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap header-inner">
-  <a class="brand" href="/ruyiai-profiler-demo/start/" aria-label="RuyiAI Profiler home"><img src="/ruyiai-profiler-demo/assets/branding/ruyiai-title.svg" width="80" height="29" alt="RuyiAI"><span>Profiler</span></a>
-  <nav aria-label="Product navigation"><a href="#quick-start">Quick start</a><a id="buddy-link" href="/ruyiai-profiler-demo/?workbench=1" hidden>Buddy workbench <span aria-hidden="true">↗</span></a></nav>
+<header><div class="wrap top">
+  <a class="brand" href="./"><img alt="" src="k3/mark.svg" width="34" height="26"><b>RuyiAI</b> Profiler</a>
+  <nav aria-label="项目"><a href="#local" id="local-link">本机使用</a><a href="https://github.com/FranklinNexus/ruyiai-profiler" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </div></header>
-<main id="main" class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="intro">
-      <p class="eyebrow"><span class="brand-rule"></span>Triton-RISCV / CPU benchmarks</p>
-      <h1 id="hero-title">RuyiAI Profiler</h1>
-      <p class="dek">Compare a Triton kernel with PyTorch. Trace a slow call back to output allocation or the kernel launcher in Perfetto.</p>
-      <div class="actions">
-        <a class="action primary" id="sample-link" href="/ruyiai-profiler-demo/triton/" hidden>Explore sample <span aria-hidden="true">→</span></a>
-        <a class="action secondary" id="download-link" href="/ruyiai-profiler-demo/download/ruyiai-profiler-trial-0.1.0.zip" download hidden><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2v9m-4-4 4 4 4-4M3 12v3h12v-3"/></svg>Download trial kit</a>
+<main class="wrap">
+  <div class="title"><div><div class="tag"><i></i>K3 真机记录 <span> / </span> panel32</div>
+    <h1>矩乘性能对照</h1></div>
+    <div class="meta" id="meta">FP16　 M 512 × N 256 × K 2048　 8 线程</div>
+  </div>
+  <div class="tabs" role="group" aria-label="选择实验">
+    <a href="#A" id="tabA" aria-current="true"><b>A</b>矩阵 B 打包</a>
+    <a href="#B" id="tabB"><b>B</b>向量读取</a>
+  </div>
+  <noscript>交互分析需要 JavaScript。直接打开 <a href="k3/A.html">打包报告</a> 或 <a href="k3/B.html">读取报告</a>。</noscript>
+  <p id="loading" role="status">正在读取 K3 实测记录…</p>
+  <div id="results" hidden>
+    <section class="box" aria-labelledby="timings">
+      <div class="head"><div><h2 id="timings">完整调用耗时</h2><p id="method"></p></div>
+      <div class="inline"><a id="source-link" href="#source">查看源码差异 ↓</a><a id="report" download>下载报告 ↓</a></div></div>
+      <div class="performance">
+        <div id="bars"></div>
+        <div class="paired">
+          <div id="compare"></div>
+          <div id="metrics" aria-live="polite"></div>
+          <div class="dotkey"><span>逐轮对照</span><span class="key faster">更快</span><span class="key slower">更慢</span></div>
+          <div id="dots" role="group" aria-label="逐轮对照"></div>
+          <div id="detail"></div>
+        </div>
       </div>
-      <p id="release-meta" class="release-meta" role="status">Checking local trial kit…</p>
-      <noscript><p>JavaScript is required for the interactive sample. Use the instructions below to run a downloaded kit.</p></noscript>
-    </div>
-    <figure class="preview">
-      <figcaption><span>Recorded sample</span><span>Linux / x86_64</span></figcaption>
-      <div class="preview-body">
-        <h2>index_select</h2>
-        <p class="shape">256 rows · 128 columns · 128 picks</p>
-        <p class="chart-label">Average wall time <span>µs</span></p>
-        <dl class="bars">
-          <div><dt>PyTorch</dt><dd><span class="bar baseline"></span><b>4.759</b></dd></div>
-          <div><dt>Triton-RISCV</dt><dd><span class="bar provider"></span><b>15.704</b></dd></div>
-        </dl>
-      </div>
-      <p class="preview-foot">One of three checked inputs. Times shown are from the uninstrumented host run.</p>
-    </figure>
-  </section>
-  <section id="quick-start" class="guide" aria-labelledby="guide-title">
-    <div class="guide-heading"><p class="eyebrow">Documentation</p><h2 id="guide-title">Quick start</h2><p>Choose the workflow that matches the data you have.</p></div>
-    <div class="guide-list">
-      <article id="run-sample"><div class="ordinal" aria-hidden="true">01</div><div class="guide-body">
-        <h3>Run the sample offline</h3>
-        <p>Unzip the trial kit. From the extracted folder, run this command with Python 3.10 or later. On Windows you can also double-click <code>Start-Triton-Pilot.cmd</code>.</p>
-        <pre tabindex="0" aria-label="Run the bundled sample"><code>python pilot.py demo --open</code></pre>
-        <p class="note">The kit includes the recorded inputs and Perfetto viewer. No account or Triton installation is needed for replay. Keep the terminal open; press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the local server.</p>
-      </div></article>
-      <article id="own-csv"><div class="ordinal" aria-hidden="true">02</div><div class="guide-body">
-        <h3>Inspect an existing benchmark CSV</h3>
-        <p>Already have a Perfetto trace or a Chrome trace JSON? <a href="/ruyiai-profiler-demo/perfetto/">Open Perfetto</a>, choose <strong>Open trace file</strong>, and select the file on your machine. For benchmark averages, use the CSV workflow below.</p>
-        <p>Use a CSV from the Triton-RISCV benchmark runner. Compare providers for the same input. Aggregate rows have no per-call timestamps, so this view has no timeline.</p>
-        <pre tabindex="0" aria-label="Open benchmark CSV"><code>python pilot.py view "/path/to/benchmark.csv" --open</code></pre>
-      </div></article>
-      <article id="record"><div class="ordinal" aria-hidden="true">03</div><div class="guide-body">
-        <h3>Record a new index_select run</h3>
-        <p>To capture <code>index_select</code>, use the Linux environment where the upstream Triton-RISCV CPU benchmark already runs. Save an uninstrumented baseline before collecting the trace.</p>
-        <details><summary>Capture and view commands</summary>
-          <p>Replace both paths. Use new output paths for each run.</p>
-          <pre tabindex="0" aria-label="Capture and compare index_select"><code>KIT=/path/to/unpacked-kit
-REPO=/path/to/triton-riscv
-cd "$REPO"
-source scripts/env.sh
-
-python python/performance/run_all.py index_select \
-  --torch-threads 1 --csv "$PWD/baseline.csv"
-python "$KIT/pilot.py" capture --repo "$REPO" \
-  --case index_select --torch-threads 1 --output "$PWD/capture"
-python "$KIT/pilot.py" view "$PWD/capture" \
-  --baseline-csv "$PWD/baseline.csv" --open</code></pre>
-          <p class="note">For a remote machine, copy the entire capture folder and baseline CSV to your viewing machine. The recorded intervals cover host calls; they do not measure time on a physical RISC-V chip.</p>
-        </details>
-      </div></article>
-      <article id="first-trial"><div class="ordinal" aria-hidden="true">04</div><div class="guide-body">
-        <h3>Try it with your team</h3>
-        <p>Which part of a slow call would you investigate next? Try answering that question on your own input.</p>
-        <details><summary>First trial: steps and reply template</summary>
-          <p>The <a href="#run-sample">bundled sample</a> shows how to read a recording. With <a href="#own-csv">your own CSV</a>, you can identify a slow input. To find where the host spent time, <a href="#record">record index_select</a> in your existing benchmark environment and open that new capture yourself.</p>
-          <p>Select one input under <strong>Benchmark cases</strong>. Under <strong>Recorded intervals</strong>, set <strong>Provider</strong> to <code>triton-riscv</code> and <strong>Phase</strong> to <code>measure</code>. Compare <strong>Output allocation</strong> and <strong>Kernel launcher (host call)</strong>. The whole call already includes both.</p>
-          <p>Copy these lines into your reply to the person running the trial. If you got stuck, give the last step you reached and the error instead. No upload is needed.</p>
-          <pre tabindex="0" aria-label="First trial reply template"><code>Used: sample / my CSV / my new capture
-Case, input and machine:
-Finding (time and unit) or step where I got stuck:
-What I would check next:</code></pre>
-        </details>
-      </div></article>
-    </div>
+      <details class="small" id="rounds"><summary>逐轮明细与统计方法</summary>
+        <p id="calculation"></p><div class="scroll"><table id="rows"></table></div>
+      </details>
+    </section>
+    <section class="box" aria-labelledby="workers">
+      <div class="head"><div><h2 id="workers">线程时间线</h2><p>各版另录 1 次，按调用起点对齐。点选 CPU 查看耗时。</p></div>
+        <div class="inline"><a id="trace" download>轨迹 ↓</a><button id="perfetto">打开 Perfetto ↗</button></div></div>
+      <p role="status" id="notice" hidden></p>
+      <div id="legend"></div>
+      <div id="lanes"></div>
+      <div id="readout" aria-live="polite"></div>
+      <p id="limit"></p>
+    </section>
+    <section class="box files">
+      <details id="source"><summary>源码差异</summary><p id="change"></p><div id="patches"></div></details>
+      <div class="downloads"><span>同输入对照 · 脱敏记录</span><span class="inline"><a id="raw" download></a><a id="full" target="_blank" rel="noopener">完整报告 ↗</a></span></div>
+    </section>
+  </div>
+  <section class="box" id="local">
+    <div class="head"><div><h2>在本机分析自己的记录</h2><p>需要 Git 和 Python 3.10+。查看已有记录无需连接 K3。</p></div>
+    <button id="copy">复制命令</button></div>
+    <pre tabindex="0"><code id="commands">git clone https://github.com/FranklinNexus/ruyiai-profiler.git
+cd ruyiai-profiler
+python run.py</code></pre>
+    <p>选「导入阶段计时或对照」打开 JSON，或用「导入已有录制」查看诊断目录。录制新程序请参阅<a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/docs/K3_RECORDER.md"> K3 录制指南 ↗</a></p>
   </section>
 </main>
-<footer class="wrap foot"><span>RuyiAI Profiler · Local trial</span><a id="checksum-link" href="/ruyiai-profiler-demo/download/SHA256SUMS.txt" hidden>Verify download (SHA-256)</a></footer>
-</body></html>
+<footer class="wrap"><span>RuyiAI Profiler · 0.5.0rc19</span><a href="./triton/">早期 x86 演示 ↗</a><a href="https://github.com/FranklinNexus/ruyiai-profiler-demo">网站源码 ↗</a></footer>
+</body>
+</html>

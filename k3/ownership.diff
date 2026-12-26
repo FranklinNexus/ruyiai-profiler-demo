@@ -1,0 +1,32 @@
+--- shared.cpp
++++ private.cpp
+@@ -10,7 +10,7 @@
+     bool bad_width;
+ };
+ static thread_local Scratch workspace[8];  // storage only; input values always repacked
+-alignas(128) static thread_local uint16_t apack[512*2048],bpack[2048*256];
++alignas(128) static thread_local uint16_t apack[512*2048],bpack[8*2048*256];
+ struct TraceSlot { int32_t cpu0,cpu1; uint64_t width,begin_ns,end_ns,b_done,a_done,ready; };
+ struct Args {
+     const uint16_t *a,*b;
+@@ -46,9 +46,9 @@
+     if(!s.bad_width) {
+         // Each owner transposes complete B rows once. Destination groups 8 K
+         // elements per output column; adjacent 32-column panels stay contiguous.
+-        for(int kk=p*(K/8); kk<(p+1)*(K/8); kk+=8)
++        for(int kk=0; kk<K; kk+=8)
+             for(int j=0;j<N;j+=32)
+-                our_pack_b16(w->b+kk*N+j,2*N,w->bp+j*K+kk*32);
++                our_pack_b16(w->b+kk*N+j,2*N,w->bp+p*(N*K)+j*K+kk*32);
+         if constexpr(Trace) w->trace[p].b_done=now();
+         for(int i=imin;i<imax;i+=16)
+             for(int kk=0;kk<K;kk+=8)
+@@ -61,7 +61,7 @@
+     for(int i=imin;i<imax;i+=16) {
+ #ifdef OUR_WIDE
+         for(int j=0;j<N;j+=32)
+-            our_a100_16x32(w->ap+i*K,w->bp+j*K,w->c+i*N+j,N,K/8);
++            our_a100_16x32(w->ap+i*K,w->bp+p*(N*K)+j*K,w->c+i*N+j,N,K/8);
+ #else
+         for(int j=0;j<N;j+=16)
+             our_a100_16x16(w->ap+i*K,w->bp+(j/64)*64*K+(j%64)*8,w->c+i*N+j,N,K/8);

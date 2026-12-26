@@ -1,0 +1,21 @@
+--- consecutive.S
++++ grouped.S
+@@ -19,15 +19,11 @@
+     vmv.v.i v30,0
+     vsetvli t0,zero,e16,m1,ta,ma
+ .Lwide_k:
+-    addi t1,a0,128
+-    addi t2,a1,128
+-    addi t4,t3,128
++    vsetvli t0,zero,e16,m2,ta,ma
+     vle16.v v2,(a0)
+-    vle16.v v3,(t1)
++    vsetvli t0,zero,e16,m4,ta,ma
+     vle16.v v8,(a1)
+-    vle16.v v9,(t2)
+-    vle16.v v10,(t3)
+-    vle16.v v11,(t4)
++    vsetvli t0,zero,e16,m1,ta,ma
+     smt.vfwmadot v16,v2,v8
+     smt.vfwmadot v24,v3,v8
+     smt.vfwmadot v18,v2,v9

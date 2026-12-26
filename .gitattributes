@@ -1,0 +1,7 @@
+k3/** -text
+k3/*.pftrace binary
+notices/** -text
+index.html -text
+start/index.html -text
+legacy/index.html -text
+perfetto/index.html -text
