@@ -1,10 +1,28 @@
-# RuyiAI Profiler · 在线分析
+# RuyiAI Profiler · 0.5.0rc20
 
-[打开网站](https://franklinnexus.github.io/ruyiai-profiler-demo/) · [本机分析与 K3 录制源码](https://github.com/FranklinNexus/ruyiai-profiler) · [早期 x86 版本](https://franklinnexus.github.io/ruyiai-profiler-demo/legacy/)
+[打开网站](https://franklinnexus.github.io/ruyiai-profiler-demo/) · [生成分析命令](https://franklinnexus.github.io/ruyiai-profiler-demo/guide/) · [本机分析与 K3 录制源码](https://github.com/FranklinNexus/ruyiai-profiler) · [旧版首页](https://franklinnexus.github.io/ruyiai-profiler-demo/legacy/) · [早期 x86 演示](https://franklinnexus.github.io/ruyiai-profiler-demo/triton/)
+
+## 分析自己的 Triton 程序
+
+网站只生成 Bash 命令和回放历史记录，不接收上传或执行板端命令。准备 Git 和 Python 3.10+，运行以下命令打开离线工作台。
+
+```bash
+git clone https://github.com/FranklinNexus/ruyiai-profiler.git
+cd ruyiai-profiler
+python run.py
+```
+
+已有克隆可在仓库根目录先执行 `git pull --ff-only`，再执行 `python run.py`。选择「分析」导入已有记录。
+
+在主仓库根目录可直接运行 `python -m ruyiai_profiler compiler --help`。按[指南](https://franklinnexus.github.io/ruyiai-profiler-demo/guide/)生成命令，记录脚本实际启动的内核，或比较两套编译器在同一输入下的同步 CPU 调用。若需切换到原项目目录运行，先用已安装 setuptools 77+ 和 wheel 的 Python 在主仓库根目录执行 `python -m pip install --no-deps --no-build-isolation .`。详见[编译器对照文档](https://github.com/FranklinNexus/ruyiai-profiler/blob/main/docs/COMPILER.md)。
+
+## 回看 K3 历史实测
+
+[单行 Attention](https://franklinnexus.github.io/ruyiai-profiler-demo/attention/) 展示同一编译器下调整内核分块的结果，可对照 Triton 源码与中间代码。rc20 的编译器对照仍待 K3 真机验证。
 
 网页读取 [A](k3/A.json) 和 [B](k3/B.json) 两份脱敏的 K3 矩乘记录，逐轮比较各版完整调用。线程时间线来自独立诊断，按调用起点对齐，Perfetto 保留它们原本的相对时间。运行记录和配套源码差异与主仓库的 records 目录一致。
 
-页面为静态回放，不接收用户上传，不执行板端命令。电脑端可以下载 JSON、HTML 报告和 Perfetto 轨迹，或从主仓库运行离线分析。两组均为 panel32 内部实验，无法单独测出一条读取或乘加指令的时延。
+电脑端可以下载 JSON、HTML 报告和 Perfetto 轨迹。两组均直接调用 panel32 矩乘库，未运行 Triton 内核，无法单独测出一条读取或乘加指令的时延。
 
 ## 开发
 

@@ -2,9 +2,21 @@ import {openK3Trace} from './perfetto.js';
 
 const $ = id => document.getElementById(id);
 const labels = {
-  private: '各自打包 B', shared: '分工共享 B',
+  private: '每线程一份 B', shared: '8 线程共用一份 B',
   stock: '原排布 · 6 条', consecutive: '连续排布 · 6 条', grouped: '连续排布 · 2 条',
 };
+const questions = {
+  A: ['矩阵 B 各打包一份，还是共用一份？',
+      '8 个线程各算 64 行结果，都要读完整的 B。private 每线程打包全部 2048 行，shared 每线程处理 256 行，合成一份。'],
+  B: ['把每轮循环的 6 条读取指令合成 2 条，整次矩乘会更快吗？',
+      '先调整寄存器排布，再合并向量读取。默认比较连续排布下的两版，读取的数据量相同。'],
+};
+const phases = [
+  ['打包 B','按计算需要重排右矩阵 B'],
+  ['打包 A','重排本线程负责的 A 矩阵行'],
+  ['屏障同步','等待所有线程完成打包'],
+  ['计算与状态检查','检查线程状态，乘加并写回结果'],
+];
 const diffs = {
   A: [['ownership','打包范围与缓冲区 · shared → private']],
   B: [['consecutive','寄存器排布 · stock → consecutive'],['grouped','成组读取 · consecutive → grouped']],
@@ -65,7 +77,7 @@ function paired(rows, base, trial) {
 function timings(sample, names) {
   const rows = sample.timed.map(row=>Object.fromEntries(row.map(c=>[c.arm,duration(c)])));
   const meds = names.map(n=>median(rows.map(row=>row[n])));
-  $('method').textContent = '每版预热 '+sample.warmups_per_arm+' 次 · '+rows.length+' 轮无阶段插桩 · 中位耗时';
+  $('method').textContent = '完整同步调用耗时中位数 · 每版预热 '+sample.warmups_per_arm+' 次，测 '+rows.length+' 轮 · 含打包、调度、同步和计算，不含输出校验';
   $('bars').replaceChildren();
   names.forEach((n,i)=>{
     const item = elem('div','bar');
@@ -79,6 +91,12 @@ function timings(sample, names) {
     $('bars').append(item);
   });
   const pairs = names.length===2 ? [[0,1]] : [[1,2],[0,1],[0,2]];
+  const [from,to] = pairs[0].map(i=>names[i]);
+  const count = rows.filter(row=>row[to]<row[from]).length;
+  const frequency = count===rows.length ? rows.length+' 轮均' : rows.length+' 轮中有 '+count+' 轮';
+  $('finding').textContent = names.length===2
+    ? '这组输入下，共享版在 '+frequency+'快于各自打包版。结果仅适用于本次 panel32 内部对照。'
+    : '连续排布下，2 条版在 '+frequency+'快于 6 条版。'+(count<=rows.length/2 ? '本次未见稳定提速。' : '');
   const choice = elem('select');
   choice.setAttribute('aria-label','基准版与对照版');
   for (const [a,b] of pairs) choice.add(new Option(names[a]+' → '+names[b]));
@@ -89,18 +107,25 @@ function timings(sample, names) {
   $('compare').replaceChildren(elem('span','','基准 → 对照'),pairs.length>1 ? choice : elem('b','',choice.value));
   choice.onchange();
   $('rounds').open = false;
-  $('calculation').textContent = '条形图展示各版完整调用的中位耗时。逐轮变化按（对照版 ÷ 基准版 − 1）× 100% 计算后取中位数，负值代表耗时缩短。色块按轮次排列，蓝绿色为更快，橙色为更慢，灰色为持平。每次计时后核对 '+sample.checked_each.toLocaleString('en-US')+' 个输出。';
+  $('calculation').textContent = '条形图展示各版完整调用的中位耗时。逐轮变化按（对照版 ÷ 基准版 − 1）× 100% 计算后取中位数，负值代表耗时缩短。参考值由 PyTorch 用 FP32 计算后转回 FP16。每次计时后逐项核对 '+sample.checked_each.toLocaleString('en-US')+' 个输出。';
   makeTable(names,rows);
 }
 function timeline(calls) {
   const phased = calls[0].workers[0].b_done != null;
-  const stages = phased ? ['打包 B','打包 A','屏障同步','计算与状态检查'] : ['工作线程区间'];
+  const stages = phased ? phases.map(([name])=>name) : ['工作线程区间'];
   const marks = phased ? ['start','b_done','a_done','ready','end'] : ['start','end'];
   const scale = Math.max(...calls.map(duration));
   const lanes = $('lanes');
   lanes.replaceChildren();
   lanes.style.setProperty('--count',calls.length);
-  $('legend').replaceChildren(...stages.map((s,i)=>elem('span','key s'+i,s)));
+  $('scope').textContent = phased ? '实验 A 记录了以下四个阶段。' :
+    '实验 B 只记录线程起止。下列四步仅说明程序流程，未分段计时。';
+  $('legend').classList.toggle('unmeasured',!phased);
+  $('legend').replaceChildren(...phases.map(([name,meaning],i)=>{
+    const item = elem('div');
+    item.append(elem('b',phased ? 'key s'+i : '',name),elem('span','',meaning));
+    return item;
+  }));
   const pct = ns => 100*ns/scale+'%';
   function select(cpu) {
     const box = $('readout');
@@ -157,13 +182,13 @@ function timeline(calls) {
   }
   select(calls[0].workers[0].cpu0);
   $('limit').textContent = phased
-    ? '竖线为调用返回。线程并行，阶段时长不能相加解释整体收益。计算段包含状态检查，未分离单条 Load 和乘加耗时。'
-    : '竖线为调用返回。这次仅记录线程起止，未单独计时打包、同步、Load 或乘加。';
+    ? '竖线表示调用返回。线程并行，时长不能相加。打包工作量和缓冲区大小同时改变，不能把总差异归给某一阶段。'
+    : '竖线表示调用返回。仅记录线程起止，且合并读取时也调整了地址计算和向量配置，无法推断单条读取或乘加耗时。';
 }
 function patches(key) {
   $('patches').replaceChildren();
-  $('change').textContent = key==='A' ? '两版都在每次调用内重新打包。共享版分工处理一份 B，私有版各自处理完整的 B，缓冲区大小和缓存行为也会改变。' :
-    '原排布与连续排布都读取 6 条。连续排布下的成组加载改为 2 条，同时改变了地址计算和向量配置，读取数据量不变。';
+  $('change').textContent = key==='A' ? '两版每次调用都重新打包。对照代码从共享版改为每线程一份，打包 B 的缓冲区扩大到 8 倍。' :
+    '原排布和连续排布每轮都执行 6 条向量读取指令。成组读取版改用 2 条，仍读 A 的 256 字节和 B 的 512 字节。';
   for (const [file,label] of diffs[key]) {
     const pre = elem('pre','diff','读取中…');
     const link = elem('a','',label+' ↗');
@@ -191,7 +216,14 @@ async function display() {
     if (!response.ok) throw Error();
     const sample = await response.json();
     if (id !== epoch) return;
-    $('meta').textContent = sample.dtype.toUpperCase()+'　 M '+sample.mnk[0]+' × N '+sample.mnk[1]+' × K '+sample.mnk[2]+'　 '+sample.diagnostic[0].workers.length+' 线程';
+    const [m,n,k] = sample.mnk;
+    $('meta').replaceChildren(
+      elem('span','',`A [${m} × ${k}] × B [${k} × ${n}]`),
+      elem('span','',`→ C [${m} × ${n}]`),
+      elem('span','',sample.dtype.toUpperCase()+' · '+sample.diagnostic[0].workers.length+' 线程 · 种子 '+sample.seed)
+    );
+    $('timings').textContent = questions[key][0];
+    $('goal').textContent = questions[key][1];
     timings(sample,sample.diagnostic.map(c=>c.arm));
     timeline(sample.diagnostic);
     patches(key);

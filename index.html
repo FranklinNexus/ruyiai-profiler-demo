@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>K3 矩乘分析 · RuyiAI Profiler</title>
-  <meta name="description" content="复查 K3 上两组矩乘实测，比较 48 轮完整调用、8 个工作线程和对应的源码改动。">
+  <title>分析 Triton 程序与回看 K3 矩乘实验 · RuyiAI Profiler</title>
+  <meta name="description" content="查看自己的 Triton 程序分析指南，或回放 K3 上两组 panel32 矩乘实验。对照完整调用、工作线程与 C++ 和汇编源码。">
   <link rel="icon" type="image/svg+xml" href="./k3/mark.svg">
   <link rel="stylesheet" href="./k3/view.css">
   <script type="module" src="./k3/view.js"></script>
@@ -16,10 +16,25 @@
   <nav aria-label="项目"><a href="#local" id="local-link">本机使用</a><a href="https://github.com/FranklinNexus/ruyiai-profiler" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="title"><div><div class="tag"><i></i>K3 真机记录 <span> / </span> panel32</div>
-    <h1>矩乘性能对照</h1></div>
-    <div class="meta" id="meta">FP16　 M 512 × N 256 × K 2048　 8 线程</div>
-  </div>
+  <a class="guide" href="./guide/" aria-label="分析自己的 Triton 程序">
+    <div><h1>分析自己的 Triton 程序</h1>
+      <p>用 rc20 记录实际启动的内核，或用同一份输入对比两套 Triton 编译器。</p></div>
+    <span>查看使用指南 <b aria-hidden="true">→</b></span>
+  </a>
+  <section class="intro" aria-labelledby="replay">
+    <div class="title">
+      <h2 id="replay">K3 矩乘专项实验回放</h2>
+      <span class="tag">历史实测 · 2026 年 12 月 17 日</span>
+    </div>
+    <p>两组实验都直接调用 panel32 矩乘库，未运行 Triton 内核。<span class="code-links">基础源码
+      <a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/deploy/k3_setup_assets/panel32-worker.cpp#L33-L73" target="_blank" rel="noopener">C++ 工作线程 ↗</a>
+      <a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/deploy/k3_setup_assets/panel32-pack.S#L6-L40" target="_blank" rel="noopener">打包汇编 ↗</a>
+      <a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/deploy/k3_setup_assets/panel32-micro.S#L9-L38" target="_blank" rel="noopener">矩乘汇编 ↗</a></span></p>
+    <p>另看 <a href="./attention/">K3 单行 Attention 的 Triton 源码与编译产物 →</a>。这次调整了内核分块，rc20 的新编译器对照仍待 K3 实机验证。</p>
+    <div id="meta" class="meta" aria-label="矩阵输入、输出和运行条件">
+      <span>A [512 × 2048] × B [2048 × 256]</span><span>→ C [512 × 256]</span><span>FP16 · 8 线程</span>
+    </div>
+  </section>
   <div class="tabs" role="group" aria-label="选择实验">
     <a href="#A" id="tabA" aria-current="true"><b>A</b>矩阵 B 打包</a>
     <a href="#B" id="tabB"><b>B</b>向量读取</a>
@@ -28,8 +43,9 @@
   <p id="loading" role="status">正在读取 K3 实测记录…</p>
   <div id="results" hidden>
     <section class="box" aria-labelledby="timings">
-      <div class="head"><div><h2 id="timings">完整调用耗时</h2><p id="method"></p></div>
+      <div class="head"><div><h2 id="timings"></h2><p id="goal"></p></div>
       <div class="inline"><a id="source-link" href="#source">查看源码差异 ↓</a><a id="report" download>下载报告 ↓</a></div></div>
+      <p id="method"></p>
       <div class="performance">
         <div id="bars"></div>
         <div class="paired">
@@ -40,14 +56,16 @@
           <div id="detail"></div>
         </div>
       </div>
+      <p id="finding"></p>
       <details class="small" id="rounds"><summary>逐轮明细与统计方法</summary>
         <p id="calculation"></p><div class="scroll"><table id="rows"></table></div>
       </details>
     </section>
     <section class="box" aria-labelledby="workers">
-      <div class="head"><div><h2 id="workers">线程时间线</h2><p>各版另录 1 次，按调用起点对齐。点选 CPU 查看耗时。</p></div>
+      <div class="head"><div><h2 id="workers">线程时间线</h2><p>每版另录 1 次，不计入上方统计。按调用起点对齐，点选 CPU 比较同一核上的耗时。</p></div>
         <div class="inline"><a id="trace" download>轨迹 ↓</a><button id="perfetto">打开 Perfetto ↗</button></div></div>
       <p role="status" id="notice" hidden></p>
+      <p id="scope"></p>
       <div id="legend"></div>
       <div id="lanes"></div>
       <div id="readout" aria-live="polite"></div>
@@ -59,14 +77,15 @@
     </section>
   </div>
   <section class="box" id="local">
-    <div class="head"><div><h2>在本机分析自己的记录</h2><p>需要 Git 和 Python 3.10+。查看已有记录无需连接 K3。</p></div>
+    <div class="head"><div><h2>在本机运行 rc20</h2><p>准备 Git 和 Python 3.10+。首次使用请运行下方命令。已有仓库可在根目录执行 <code>git pull --ff-only</code>，再运行 <code>python run.py</code>。</p></div>
     <button id="copy">复制命令</button></div>
     <pre tabindex="0"><code id="commands">git clone https://github.com/FranklinNexus/ruyiai-profiler.git
 cd ruyiai-profiler
 python run.py</code></pre>
-    <p>选「导入阶段计时或对照」打开 JSON，或用「导入已有录制」查看诊断目录。录制新程序请参阅<a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/docs/K3_RECORDER.md"> K3 录制指南 ↗</a></p>
+    <p>在「分析」中用「导入阶段计时或对照」打开单个 JSON，用「导入已有录制」打开含 <code>run.json</code> 的目录。</p>
+    <p>分析自己的程序，请按<a href="./guide/">使用指南</a>生成命令，在仓库根目录运行。板端录制另见 <a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/docs/K3_RECORDER.md">K3 录制指南 ↗</a></p>
   </section>
 </main>
-<footer class="wrap"><span>RuyiAI Profiler · 0.5.0rc19</span><a href="./triton/">早期 x86 演示 ↗</a><a href="https://github.com/FranklinNexus/ruyiai-profiler-demo">网站源码 ↗</a></footer>
+<footer class="wrap"><span>RuyiAI Profiler · 0.5.0rc20</span><a href="./legacy/">旧版首页 ↗</a><a href="./triton/">早期 x86 演示 ↗</a><a href="https://github.com/FranklinNexus/ruyiai-profiler-demo">公开站源码 ↗</a></footer>
 </body>
 </html>

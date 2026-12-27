@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self';img-src 'self';base-uri 'none'">
+<title>分析自己的 Triton 程序 · RuyiAI Profiler</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172a42;font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif}
+header,article,aside{background:white;border-bottom:1px solid #dfe6ef}main,nav{max-width:1020px;margin:auto;padding:0 24px}
+nav,section,footer,.modes{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{min-height:64px;justify-content:space-between}
+a{color:#1459ae;text-underline-offset:4px}nav a:first-child{font-weight:650;color:#172a42;text-decoration:none}
+h1{font-size:28px;line-height:1.3;margin:32px 0 5px}h2{font-size:19px;margin:0}p{color:#52667f;margin:5px 0 14px}
+main{padding-bottom:44px}article,aside{border:1px solid #dce4ee;border-radius:14px;margin:22px 0 0;padding:24px}
+aside{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding:16px 24px}
+.modes{gap:0;border-bottom:1px solid #dce4ee;margin:-6px 0 18px}
+button,select,input{font:inherit;color:inherit;border:1px solid #bac9db;border-radius:7px;background:white;min-height:42px;padding:6px 10px}
+button{cursor:pointer;font-weight:600}.modes button{border:none;border-radius:0;padding:8px 16px 12px;border-bottom:3px solid transparent}
+button[aria-pressed=true]{color:#0a55b6;border-color:#1967d1}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:12px 0;align-items:start}
+[hidden]{display:none!important}label{font-weight:600;min-width:0}input,select{display:block;width:100%;font-weight:400;margin-top:4px}
+input[type=checkbox]{display:inline;vertical-align:middle;min-height:0;width:17px;height:17px;margin:0 6px 2px 0}
+.full{grid-column:1/-1}small{font-weight:400;color:#556e88}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e7f2ff;background:#142840;border-radius:9px;padding:15px;font:14px/1.6 Consolas,monospace}
+footer{gap:12px}footer button{background:#135cba;border-color:#135cba;color:white;padding:7px 16px}
+button:disabled{background:#74859a;border-color:#74859a;cursor:default}details{margin-top:15px}summary{color:#1255a7;cursor:pointer}
+code{overflow-wrap:anywhere}#status{color:#325376}.badge{font-size:13px;background:#e8effa;color:#164c93;border-radius:6px;padding:3px 7px}
+@media(max-width:630px){main,nav{padding:0 14px}article,aside{padding:16px}section{grid-template-columns:1fr}
+nav{gap:5px;font-size:14px}h1{font-size:23px}.modes button{padding:8px;font-size:14px}body{font-size:14px}main{padding-bottom:24px}}
+</style><script defer src="./commands.js"></script></head>
+<body><header><nav><a href="../">← RuyiAI Profiler</a><span class="badge">0.5.0rc20</span></nav></header>
+<main><h1>分析自己的 Triton 程序</h1>
+<p>选择「查看实际调用」记录一次脚本运行，或选择「对比编译器改动」比较同一输入的 CPU 耗时。本页只生成 Bash 命令，输入留在浏览器中。</p>
+<p>先按<a href="../#local">本机使用说明</a>获取或更新源码。在仓库根目录可直接运行 <code>python -m ruyiai_profiler compiler --help</code> 和下方生成的命令。路径以执行命令的目录为准。</p>
+<details><summary>需要在原项目目录执行命令？</summary>
+<p>选用已安装 setuptools 77+ 和 wheel 的 Python 3.10+ 环境。在 Profiler 仓库根目录执行以下命令。更新源码后请重新安装。</p>
+<pre>python -m pip install --no-deps --no-build-isolation .</pre>
+<p>回到原项目目录后，用同一个 Python 执行 <code>python -m ruyiai_profiler --version</code>，核对版本为 <code>0.5.0rc20</code>。</p></details>
+<aside>
+<b>历史实测</b><a href="../attention/">单行 Attention · Triton 源码与编译产物 →</a>
+<a href="../#A">矩乘 · 手写 C++ 和汇编 →</a>
+<small>两项都是历史实验。rc20 的编译器对照尚未在 K3 真机上验证。</small></aside>
+<article>
+<div class="modes"><button id="record" aria-pressed="true">查看实际调用</button><button id="compare" aria-pressed="false">对比编译器改动</button></div>
+<p id="help">从原命令中拆出 Python 和脚本。脚本会执行一次，保留工作目录和参数，只运行你信任的程序。</p>
+<section>
+<label><span id="pylabel">运行程序的 Python</span><input id="before" placeholder="解释器路径" autocomplete="off"></label>
+<label id="afterlabel" hidden>改动后的 Python<input id="after" placeholder="另一套编译器所在环境的 Python" autocomplete="off"></label>
+<label><span id="filelabel">入口脚本</span><input id="file" placeholder="原项目中的 .py 文件" autocomplete="off"></label>
+<label class="full" id="argslabel">脚本参数 <small>每行一个，保留空格，无需加引号</small>
+<textarea id="args" rows="2" style="display:block;width:100%;font:inherit;border:1px solid #bac9db;border-radius:7px;margin-top:4px" autocomplete="off"></textarea></label>
+<label id="typelabel" hidden>输入方式<select id="type"><option value="qkv">Attention · 使用 Q、K、V 文件</option><option value="shape">Attention · 指定尺寸与种子</option><option value="case">其他算子 · make_case()</option></select></label>
+<label id="entrylabel" hidden>函数名<input id="entry" placeholder="默认 scaled_dot_product_attention"></label>
+<label id="qkvlabel" hidden>输入文件 <small>含 q、k、v 三个数组的 .npz</small><input id="qkv"></label>
+<label id="shapelabel" hidden>尺寸 <small>批次、头数、查询长度、键长度、头维度</small><input id="shape" placeholder="B H M N D"></label>
+<label id="seedlabel" hidden>随机种子 <small>默认生成 FP16 输入</small><input id="seed" inputmode="numeric"></label>
+<label id="threadslabel" hidden>每侧 CPU 线程数<input id="threads" inputmode="numeric"></label>
+<label>新结果目录<input id="output" placeholder="不能与已有目录重名" autocomplete="off"></label>
+</section>
+<label><input type="checkbox" id="save">另存脚本和编译产物</label> <small>可能含私有路径、源码和常量，分享前须检查。</small>
+<pre id="command">填入 Python、脚本和结果目录后生成命令。</pre>
+<footer><button id="copy" disabled>复制 Bash 命令</button><span id="status" role="status"></span></footer>
+<details><summary>编译器对照的环境与输入要求</summary>
+<p>对照需要两边都装好 PyTorch CPU、NumPy 和各自的 Triton，使用同一份源码和相同的 Python、PyTorch 版本。脚本导入时应只定义函数。非因果 Attention 接收连续的 Q[B,H,M,D] 和 K、V[B,H,N,D]，返回单个张量，不加掩码或 dropout。</p>
+<p>自定义算子在文件中提供 <code>make_case()</code>，返回待测函数、输入张量元组和独立参考函数。两者均同步返回一个 CPU 浮点张量。更多选项见<a href="https://github.com/FranklinNexus/ruyiai-profiler/blob/main/docs/COMPILER.md">编译器对照文档 ↗</a>。</p></details>
+</article>
+<article><h2 id="next">打开结果目录中的 report.html</h2>
+<p id="read">按实际启动查看内核、网格、源码位置和编译产物。编译接口与启动器分开显示。启动器可能含构建和加载，无法据此判断优化收益。</p>
+<p id="review" hidden>在 Profiler 仓库根目录运行 <code>python run.py</code> 打开离线工作台。在「分析」中点「导入阶段计时或对照」，选择 <code>comparison.json</code>，即可查看报告和 Perfetto。</p>
+</article></main></body></html>

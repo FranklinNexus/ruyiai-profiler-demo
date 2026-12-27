@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>K3 单行 Attention · RuyiAI Profiler</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b41;--muted:#53697e;--line:#dce4ed;--blue:#1457bc;--green:#00786d;--paper:#f4f7fa}
+body{margin:0;font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+main,nav{width:min(960px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}nav,.links,.row{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+nav{padding:14px 0;justify-content:space-between;font-weight:600;font-size:14px}
+a,summary{color:var(--blue);cursor:pointer;text-underline-offset:3px}
+nav a,.links a{text-decoration:none}a:hover,summary:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #4d8edf;outline-offset:3px}
+section,article{margin:20px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4vw,35px);line-height:1.3;margin:8px 0 12px}
+h2{font-size:21px}h3{font-size:16px;margin-top:20px}p{margin-top:8px}
+.tag{font-size:13px;font-weight:650;color:var(--blue);letter-spacing:.03em}
+.note,figcaption,footer{font-size:14px;color:var(--muted)}.lead{font-size:18px}.lead b{color:var(--green)}
+figure{margin:20px 0 14px}.bar{display:grid;grid-template-columns:48px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:4px 0}
+.track{background:var(--paper);border-radius:3px}.track i{display:block;height:16px;border-radius:3px;background:#5b7899}
+.M16 i{background:var(--blue)}.M1 i{background:var(--green)}.bar strong{text-align:right}
+.links{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+summary{padding:10px 0;font-weight:600}.scroll,pre{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+th{background:var(--paper);font-weight:600}pre,code{font:13px/1.65 Consolas,"Liberation Mono",monospace}
+pre{margin:8px 0;padding:12px 16px;background:#142941;color:#eff6ff;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{display:block;scroll-margin-top:16px}pre a{color:#9ecbff;margin-right:14px;text-decoration:none}
+pre span:target{background:#284d72}pre span:target a{color:white}article:target,section:target{border-color:#5c8bd3}
+[id]{scroll-margin-top:14px}.row{justify-content:space-between}.row h2{font-size:19px}
+article .links{border:none;padding:0;margin-top:10px}.chain{font-size:13px;color:var(--muted)}
+footer{margin:22px 0 40px}.light{background:#edf6f5;color:#155754;padding:12px 16px;border-radius:7px}
+@media(max-width:560px){body{font-size:14px}article,section{padding:16px;margin:12px 0}
+nav{font-size:13px;gap:8px}.bar{gap:6px;grid-template-columns:38px minmax(0,1fr) 96px}
+.lead{font-size:16px}h2{font-size:19px}.links{gap:8px 16px}pre{font-size:12px;padding:10px}
+td,th{font-size:12px;padding:6px 4px}}
+</style></head><body id="top"><header><nav aria-label="项目">
+<a href="../">← RuyiAI Profiler 首页</a><a href="../guide/">分析自己的程序 →</a>
+</nav></header><main>
+<section id="result">
+<div class="tag">K3 实测　/　2026 年 12 月 15 日历史记录</div>
+<h1>单行 Attention 的三种分块</h1>
+<p class="lead">每个头只有一行查询。把内核的 <code>BLOCK_M</code> 从 16 改为 1 后，
+前向调用中位耗时减少 <b>39.48 ms（76.26%）</b>，同轮比较有 12/12 轮更快。</p>
+<figure><figcaption>预热后的完整 Python 调用 · 每档 12 次 · 中位耗时，横轴从零开始</figcaption>
+<div class="bar M64"><a href="#ir-M64" title="查看 M64 编译片段">M64</a><span class="track"><i style="width:100.00000%"></i></span><strong>181.767 ms</strong></div>
+<div class="bar M16"><a href="#ir-M16" title="查看 M16 编译片段">M16</a><span class="track"><i style="width:28.48232%"></i></span><strong>51.771 ms</strong></div>
+<div class="bar M1"><a href="#ir-M1" title="查看 M1 编译片段">M1</a><span class="track"><i style="width:6.76208%"></i></span><strong>12.291 ms</strong></div>
+</figure><p class="note">M64、M16、M1 分别用 64、16、1 行的查询块。
+这里测的是内核分块参数调整，没有改编译器，也没有用 rc20 重新采集。</p>
+<div class="links"><a href="#measure">查 12 轮明细</a><a href="#code">看源码第 366 行</a>
+<a href="#ir-M16">对照编译产物</a><a href="#limits">看证据边界</a></div></section>
+<section id="measure"><h2>同一输入如何比较</h2>
+<p>解码时，Q 是待查询的一行，K 和 V 是已有的键和值。按批次、头数、序列长度、每头维度排列，
+Q 为 <b>1 × 8 × 1 × 128</b>，K 和 V 均为 <b>1 × 8 × 4096 × 128</b>。三者使用 FP16，非因果前向，无额外掩码。</p>
+<p>三档复用相同输入，各预热 3 次。每轮依次调用三档，6 种顺序各用 2 次。计时从调用前到返回后，
+包括 Python 和输出分配，不含输入准备和结果校验。下表按原始纳秒时间戳相减，轮次从 1 开始显示。</p>
+<div class="scroll"><table><thead><tr><th>轮</th><th>先后顺序</th><th>M64 (ms)</th><th>M16 (ms)</th><th>M1 (ms)</th></tr></thead><tbody>
+<tr><td>1</td><td>M64 → M16 → M1</td><td>182.166209</td><td>51.769333</td><td>12.503334</td></tr>
+<tr><td>2</td><td>M64 → M1 → M16</td><td>181.998375</td><td>51.699083</td><td>12.528000</td></tr>
+<tr><td>3</td><td>M16 → M64 → M1</td><td>181.554750</td><td>51.619042</td><td>12.294500</td></tr>
+<tr><td>4</td><td>M16 → M1 → M64</td><td>181.877000</td><td>51.792167</td><td>12.265375</td></tr>
+<tr><td>5</td><td>M1 → M64 → M16</td><td>181.562000</td><td>51.822458</td><td>12.272666</td></tr>
+<tr><td>6</td><td>M1 → M16 → M64</td><td>181.632958</td><td>51.870250</td><td>12.287958</td></tr>
+<tr><td>7</td><td>M64 → M16 → M1</td><td>181.458959</td><td>51.776625</td><td>12.267167</td></tr>
+<tr><td>8</td><td>M64 → M1 → M16</td><td>182.205791</td><td>51.773625</td><td>12.415292</td></tr>
+<tr><td>9</td><td>M16 → M64 → M1</td><td>181.632042</td><td>51.545375</td><td>12.271333</td></tr>
+<tr><td>10</td><td>M16 → M1 → M64</td><td>181.972833</td><td>51.682959</td><td>12.246834</td></tr>
+<tr><td>11</td><td>M1 → M64 → M16</td><td>181.657167</td><td>51.704000</td><td>12.430125</td></tr>
+<tr><td>12</td><td>M1 → M16 → M64</td><td>184.574916</td><td>56.623042</td><td>12.306167</td></tr>
+</tbody></table></div>
+<p class="note">原表 <code>rows.json</code> · 计时点 <code>trial.py</code> 第 62–65 行。降幅按两档中位耗时之差除以 M16 中位耗时计算。</p>
+<p class="light">另一次诊断做了 6 轮。M16 每次从 CPU 启动器进入到返回，占当次完整调用的比例中位数为
+<strong>99.05%</strong>。这段含分派、执行和等待。可以据此优先检查内核路径，仍不能分出各条指令的耗时。</p>
+<p class="note">诊断记录 <code>launch.json</code>，计时点 <code>check_scope.py</code> 第 45–47、59–66 行。
+18 次诊断的启动区间均落在各自外层调用内，网格为 (1, 8, 1)。诊断数据未并入上表。</p></section>
+<section id="code"><h2>三份前向源码只差第 366 行</h2>
+<p>历史脚本调用 <code>scaled_dot_product_attention</code>，预热时记录到前向内核 <code>_attn_fwd</code>。
+<code>BLOCK_M</code> 控制每块查询行数。M16 和 M1 只在查询长度为 1 时改变这个值，其他长度仍取 64。</p>
+<div class="row"><b>m64.py</b><a href="#ir-M64">查 M64 的 IR ↓</a></div><pre><span id="m64-L366"><a href="#m64-L366" aria-label="第 366 行">366</a>BLOCK_M = 64</span></pre>
+<div class="row"><b>m16.py</b><a href="#ir-M16">查 M16 的 IR ↓</a></div><pre><span id="m16-L366"><a href="#m16-L366" aria-label="第 366 行">366</a>BLOCK_M = 16 if query.shape[2] == 1 else 64</span></pre>
+<div class="row"><b>m1.py</b><a href="#ir-M1">查 M1 的 IR ↓</a></div><pre><span id="m1-L366"><a href="#m1-L366" aria-label="第 366 行">366</a>BLOCK_M = 1 if query.shape[2] == 1 else 64</span></pre>
+<h3>共同路径 · 三份文件的相同行号</h3>
+<p>第 367 行取键块宽度 32，第 368 行发起内核调用。内核通过第 242 行进入辅助函数。
+第 60 行计算查询和键的乘积，第 91 行计算权重，第 106 行用权重和 V 累加输出。</p>
+<pre><span id="common-L367"><a href="#common-L367" aria-label="第 367 行">367</a>BLOCK_N = min(32, HEAD_DIM_K)</span><span id="common-L368"><a href="#common-L368" aria-label="第 368 行">368</a>_attn_fwd[grid](</span><span id="common-L405"><a href="#common-L405" aria-label="第 405 行">405</a>BLOCK_M=BLOCK_M,</span><span id="common-L124"><a href="#common-L124" aria-label="第 124 行">124</a>def _attn_fwd(</span><span id="common-L242"><a href="#common-L242" aria-label="第 242 行">242</a>acc, l_i, m_i = _attn_fwd_inner(</span><span id="common-L60"><a href="#common-L60" aria-label="第 60 行">60</a>qk = tl.dot(query, key, allow_tf32=False)</span><span id="common-L91"><a href="#common-L91" aria-label="第 91 行">91</a>p = tl.math.exp2(qk)</span><span id="common-L106"><a href="#common-L106" aria-label="第 106 行">106</a>acc = tl.dot(p, value, acc, allow_tf32=False)</span></pre>
+<p class="note">代码为历史提取版的非连续摘行，左侧是原文件行号。来源为 Triton-RISCV #157 前向部分，
+提交 <code>0f03d8fc614eae4dbff5e4540f84d61c23438995</code>。提取版第 366 行对应上游第 843 行。<a href="#license">MIT 许可</a></p>
+<h3>如何读中间表示（IR）</h3>
+<p>编译器把源码逐步改写成更低层的计算。Shared MLIR 里的两次矩阵乘法分别对应打分和加权求和。
+向量阶段的两层循环控制每个块中要处理的行与列。比较 M16 和 M1，可见权重循环边界从 16 × 32 缩至 1 × 32。</p>
+<p class="note">以下是原包保存的静态片段。向量阶段由当时在板上用相同参数重放生成，记录说明后续 LLVM IR 与缓存逐字节一致。
+静态循环边界不能代替运行时的计时或指令计数。</p></section>
+<article id="ir-M16"><div class="row"><h2>M16 · 权重循环 16 × 32</h2><a href="#m16-L366">回到 m16.py 第 366 行 ↑</a></div><h3>M16.ttsharedir · 两次矩阵乘法</h3>
+<pre><span id="shared-M16-L235"><a href="#shared-M16-L235" aria-label="第 235 行">235</a>%82 = linalg.matmul ins(%79, %81 : tensor&lt;16x128xf32&gt;, tensor&lt;128x32xf32&gt;) outs(%4 : tensor&lt;16x32xf32&gt;) -&gt; tensor&lt;16x32xf32&gt; loc(#loc155)</span><span id="shared-M16-L343"><a href="#shared-M16-L343" aria-label="第 343 行">343</a>%108 = linalg.matmul ins(%105, %107 : tensor&lt;16x32xf32&gt;, tensor&lt;32x128xf32&gt;) outs(%7 : tensor&lt;16x128xf32&gt;) -&gt; tensor&lt;16x128xf32&gt; loc(#loc170)</span></pre>
+<h3>M16.vector.mlir · 权重循环摘行</h3>
+<pre><span id="vector-M16-L677"><a href="#vector-M16-L677" aria-label="第 677 行">677</a>scf.for %arg34 = %c0 to %c16 step %c1 {</span><span id="vector-M16-L678"><a href="#vector-M16-L678" aria-label="第 678 行">678</a>  scf.for %arg35 = %c0 to %c32 step %c1 {</span><span id="vector-M16-L682"><a href="#vector-M16-L682" aria-label="第 682 行">682</a>    %79 = math.exp2 %78 : f32 loc(#loc140)</span></pre>
+<p>第 682 行的 <code>math.exp2</code> 可按位置标记追到 <a href="#common-L91">m16.py 第 91 行第 13 列</a>。内层调用位置为<a href="#common-L242">第 242 行第 25 列</a>。</p><p class="chain">原文件中的位置标记　#loc140（行 1435） → #loc110（行 1407） → #loc35（行 1355）</p><div class="links">
+<a href="#ir-M64">比较 M64</a>
+<a href="#ir-M1">比较 M1</a>
+<a href="#result">回看耗时 ↑</a></div></article>
+<article id="ir-M1"><div class="row"><h2>M1 · 权重循环 1 × 32</h2><a href="#m1-L366">回到 m1.py 第 366 行 ↑</a></div><h3>M1.ttsharedir · 两次矩阵乘法</h3>
+<pre><span id="shared-M1-L222"><a href="#shared-M1-L222" aria-label="第 222 行">222</a>%74 = linalg.matmul ins(%71, %73 : tensor&lt;1x128xf32&gt;, tensor&lt;128x32xf32&gt;) outs(%4 : tensor&lt;1x32xf32&gt;) -&gt; tensor&lt;1x32xf32&gt; loc(#loc155)</span><span id="shared-M1-L325"><a href="#shared-M1-L325" aria-label="第 325 行">325</a>%98 = linalg.matmul ins(%95, %97 : tensor&lt;1x32xf32&gt;, tensor&lt;32x128xf32&gt;) outs(%7 : tensor&lt;1x128xf32&gt;) -&gt; tensor&lt;1x128xf32&gt; loc(#loc170)</span></pre>
+<h3>M1.vector.mlir · 权重循环摘行</h3>
+<pre><span id="vector-M1-L436"><a href="#vector-M1-L436" aria-label="第 436 行">436</a>scf.for %arg34 = %c0 to %c1 step %c1 {</span><span id="vector-M1-L437"><a href="#vector-M1-L437" aria-label="第 437 行">437</a>  scf.for %arg35 = %c0 to %c32 step %c1 {</span><span id="vector-M1-L441"><a href="#vector-M1-L441" aria-label="第 441 行">441</a>    %73 = math.exp2 %72 : f32 loc(#loc140)</span></pre>
+<p>第 441 行的 <code>math.exp2</code> 可按位置标记追到 <a href="#common-L91">m1.py 第 91 行第 13 列</a>。内层调用位置为<a href="#common-L242">第 242 行第 25 列</a>。</p><p class="chain">原文件中的位置标记　#loc140（行 1003） → #loc109（行 974） → #loc34（行 922）</p><div class="links">
+<a href="#ir-M64">比较 M64</a>
+<a href="#ir-M16">比较 M16</a>
+<a href="#result">回看耗时 ↑</a></div></article>
+<article id="ir-M64"><div class="row"><h2>M64 · 权重循环 64 × 32</h2><a href="#m64-L366">回到 m64.py 第 366 行 ↑</a></div><h3>M64.ttsharedir · 两次矩阵乘法</h3>
+<pre><span id="shared-M64-L236"><a href="#shared-M64-L236" aria-label="第 236 行">236</a>%82 = linalg.matmul ins(%79, %81 : tensor&lt;64x128xf32&gt;, tensor&lt;128x32xf32&gt;) outs(%4 : tensor&lt;64x32xf32&gt;) -&gt; tensor&lt;64x32xf32&gt; loc(#loc155)</span><span id="shared-M64-L344"><a href="#shared-M64-L344" aria-label="第 344 行">344</a>%108 = linalg.matmul ins(%105, %107 : tensor&lt;64x32xf32&gt;, tensor&lt;32x128xf32&gt;) outs(%7 : tensor&lt;64x128xf32&gt;) -&gt; tensor&lt;64x128xf32&gt; loc(#loc170)</span></pre>
+<h3>M64.vector.mlir · 权重循环摘行</h3>
+<pre><span id="vector-M64-L678"><a href="#vector-M64-L678" aria-label="第 678 行">678</a>scf.for %arg34 = %c0 to %c64 step %c1 {</span><span id="vector-M64-L679"><a href="#vector-M64-L679" aria-label="第 679 行">679</a>  scf.for %arg35 = %c0 to %c32 step %c1 {</span><span id="vector-M64-L683"><a href="#vector-M64-L683" aria-label="第 683 行">683</a>    %79 = math.exp2 %78 : f32 loc(#loc140)</span></pre>
+<p>第 683 行的 <code>math.exp2</code> 可按位置标记追到 <a href="#common-L91">m64.py 第 91 行第 13 列</a>。内层调用位置为<a href="#common-L242">第 242 行第 25 列</a>。</p><p class="chain">原文件中的位置标记　#loc140（行 1436） → #loc110（行 1408） → #loc36（行 1357）</p><div class="links">
+<a href="#ir-M16">比较 M16</a>
+<a href="#ir-M1">比较 M1</a>
+<a href="#result">回看耗时 ↑</a></div></article>
+<section id="limits"><h2>哪些结论有证据？</h2>
+<p><b>可复核</b>　这个输入下，改变内核参数 <code>BLOCK_M</code> 后，矩阵块与循环范围随之缩小，
+完整调用耗时也降低。变化同时涉及乘法、权重计算和数据处理，无法把收益单独分给其中一项。</p>
+<p><b>数值校验</b>　原实验用 NumPy FP64 计算参考结果，再转 FP16，绝对与相对容差均为 0.01。
+另对 M16、M1 检查了键值长度 1024、2049、4096、8192，只验数值。全部记录中的最大绝对误差为
+0.0000610352。本页核对已有记录，没有重新算张量。</p>
+<p><b>未证明</b>　尚无逐操作耗时、缓存或带宽实测，也未验证整模型、其他形状或掩码下的提速。
+本次只调整了内核分块参数，无法据此判断编译器优化的收益或厂商排名。</p>
+<details><summary>展开输入、环境与诊断对象摘要</summary>
+<p>历史记录使用 Triton-RISCV 11b5b8d、Triton 3.9.0 和 Torch 2.8.0+spacemit-a100.3。
+随机种子 37，Triton 请求 8 个线程。Python 进程允许使用 CPU 0–7，未确认实际工作线程所在核心。</p>
+<p>两批记录中的 Q、K、V 合并 SHA-256 相同。18 个启动器事件的目标对象摘要都与原包各档保存的摘要相符。
+这里只核对已记录的标识，没有重新对二进制计算摘要。12 轮主计时未逐次记录对象摘要。</p>
+<p>输入　<code>0acbf3c09f66f7fe9d641553f5e44f0c11ef239b86394bad41e05911cddbda75</code></p>
+<p>M64　<code>19b4411a86ac53aa09c97a3d6ca4dff5866718eac63c2450d92cbe8fb6b5f5af</code></p>
+<p>M16　<code>23fce91216185e5aea281fadeb5ffd3f973ff3e13b84647e28d49b6dabbdf8a3</code></p>
+<p>M1　<code>8f423010119ed13469a9390bdbf784cb3a20366b69c742984d6901097ef6d2af</code></p>
+</details></section><footer id="license"><details><summary>源码片段许可 · MIT</summary><pre class="light">MIT License
+
+    Copyright (c) Microsoft Corporation.
+    Copyright (c) 2026-present Ruyi Community
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the &quot;Software&quot;), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE</pre></details><div class="links"><a href="#top">回到顶部 ↑</a><a href="../">返回首页</a><a href="../guide/">分析自己的程序 →</a></div></footer></main></body></html>
